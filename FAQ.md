@@ -27,4 +27,4 @@ Yes. We redirect input of `COPY FROM` to corresponding partitions. `COPY TO` ret
 
 ### Will pg_pathman work with **N** partitions?
 
-It depends. We've tested 100K+ partitions, and it works fine, since we have several caches (dispatch cache, bounds cache and some others).
+It depends. We've tested a table with 100K+ partitions, and it works fine, since we have several caches (dispatch cache, bounds cache and some others).
