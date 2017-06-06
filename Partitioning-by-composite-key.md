@@ -123,10 +123,10 @@ where ROW(date_part('year'::text, logdate),
 
 The harshest limitations:
 * The following functions won't work with composite keys by default:
-    - create_range_partitions()
-    - create_hash_partitions()
-    - append_range_partition()
-    - prepend_range_partition()
-    - generate_range_bounds()
+    - `create_range_partitions()`
+    - `create_hash_partitions()`
+    - `append_range_partition()`
+    - `prepend_range_partition()`
+    - `generate_range_bounds()`
 * Automatic partition creation on INSERT is disabled;
 * All other limitations that are inherent to [expressions](https://github.com/postgrespro/pg_pathman/wiki/Partitioning-by-expression#limitations);
