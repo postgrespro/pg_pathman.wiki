@@ -134,3 +134,12 @@ explain select * from test where ((col ->> 'key'::text))::bigint = 4;
          Filter: (((col ->> 'key'::text))::bigint = 4)
 (3 rows)
 ```
+
+## Limitations
+
+There are several limitations:
+* Expression must reference at least one column of partitioned table;
+* All referenced columns must be marked NOT NULL;
+* Expression may not reference system attributes (oid, xmin, xmax etc);
+* Expression may not include sub-queries;
+* All functions used by expression must be marked IMMUTABLE;
