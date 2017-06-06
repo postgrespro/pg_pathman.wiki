@@ -33,3 +33,7 @@ It depends. We've tested a table with 100K+ partitions, and it works fine, since
 ### I can't build pg_pathman on Ubuntu / Fedora etc. There are missing dependencies (e.g. `libkrb5-dev`).
 
 See [this](https://github.com/postgrespro/pg_pathman/issues/78) and [this](https://github.com/postgrespro/pg_pathman/issues/88).
+
+### Can I specify custom names for partitions?
+
+Yes, you can do it by setting your custom callback. Callback is a function which would fire every time a new partition is created. Check out [this article](https://zilder.github.io/blog/2017/03/01/user-defined-partition-names-in-pg_pathman/) for more information and examples.
