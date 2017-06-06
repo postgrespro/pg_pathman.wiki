@@ -8,7 +8,7 @@ In order to test pg_pathman, we use several facilities:
 
 ### Travis CI
 
-Travis CI runs a group of [regression tests](https://github.com/postgrespro/pg_pathman/tree/master/sql), [testgres-based tests](https://github.com/postgrespro/pg_pathman/tree/master/tests/python), and also a small [cmocka-based test](https://github.com/postgrespro/pg_pathman/tree/master/tests/cmocka) for a subsystem that's crucial for partition pruning.
+Travis CI runs a group of [regression tests](https://github.com/postgrespro/pg_pathman/tree/master/sql), [testgres-based tests](https://github.com/postgrespro/pg_pathman/tree/master/tests/python), and also a small [cmocka-based test](https://github.com/postgrespro/pg_pathman/tree/master/tests/cmocka) for a subsystem that's crucial for partition pruning. We build pg_pathman against PostgreSQL 9.5, 9.6 and 10. For static code analysis we use [Clang Static Analyzer](http://clang-analyzer.llvm.org/) and [Cppcheck](https://github.com/danmar/cppcheck) (`-std=c89`).
 
 ### Codecov.io
 
