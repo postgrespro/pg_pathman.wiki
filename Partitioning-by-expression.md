@@ -113,7 +113,7 @@ explain select * from test where ((col ->> 'key'::text))::int = 4;
 (21 rows)
 ```
 
-Something is wrong, isn't int? Looks like we used the wrong expression:
+Something is wrong, isn't int? Looks like we used a wrong expression:
 
 ```plpgsql
 select expr from pathman_config where partrel = 'test'::regclass;
