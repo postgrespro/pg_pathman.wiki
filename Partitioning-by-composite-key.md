@@ -128,5 +128,5 @@ The harshest limitations:
     - `append_range_partition()`
     - `prepend_range_partition()`
     - `generate_range_bounds()`
-* Automatic partition creation on INSERT is disabled;
+* Automatic partition creation on `INSERT` is disabled;
 * All other limitations that are inherent to [expressions](https://github.com/postgrespro/pg_pathman/wiki/Partitioning-by-expression#limitations);
