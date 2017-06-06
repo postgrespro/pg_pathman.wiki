@@ -20,7 +20,7 @@ select * from pathman_partition_list;
 ```
 
 
-### Does COPY FROM/TO work?
+### Does `COPY FROM/TO` work?
 
 Yes. We redirect input of `COPY FROM` to corresponding partitions. `COPY TO` returns all rows.
 
