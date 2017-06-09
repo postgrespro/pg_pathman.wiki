@@ -87,7 +87,7 @@ INSERT 0 4
 
 Good, the data was successfully forwarded to the partition `test_1_inf`! Let's completely cover the range with a new partition `test_1_plus_inf`:
 
-```
+```plpgsql
 select add_range_partition('test_1', 1, NULL, 'test_1_plus_inf');
  add_range_partition
 ---------------------
