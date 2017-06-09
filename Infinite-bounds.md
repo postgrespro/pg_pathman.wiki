@@ -9,7 +9,7 @@ create table test_1 (val int8 not null);
 select add_to_pathman_config('test_1', 'val', NULL);   /* don't set default interval */
 
 
-/* case #2 - 100% manual partition creation */
+/* case #2 - 9% manual (auto naming) */
 create table test_2 (val int8 not null);
 select create_naming_sequence('test_2');
 select add_to_pathman_config('test_2', 'val', '1000'); /* use default interval 1000 */
