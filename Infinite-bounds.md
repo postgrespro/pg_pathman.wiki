@@ -1,4 +1,4 @@
-Release 1.3 introduced support for semi-infinite partition bounds, i.e. `(-inf, 10)` or `(-100, +inf)`. NULL value of a corresponding type is used to specify infinite range bounds.
+Release 1.3 introduced support for semi-infinite partition bounds, e.g. `(-inf, 10)` or `(-100, +inf)`. NULL value of a corresponding type is used to specify infinite range bounds.
 
 
 ## Prerequisites
