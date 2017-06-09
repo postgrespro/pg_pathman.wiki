@@ -197,4 +197,4 @@ select * from pathman_partition_list where parent = 'test_2'::regclass;
 ## Limitations
 
 * Infinite bounds can only be used with RANGE partitioning;
-* Only one bound (left or right) may be infinite (i.e. `(NULL, NULL)` is prohibited);
+* Only one bound (left or right) of a partition may be infinite (i.e. `(NULL, NULL)` is prohibited);
