@@ -38,3 +38,8 @@ See [this](https://github.com/postgrespro/pg_pathman/issues/78) and [this](https
 ### Can I specify custom names for partitions?
 
 Yes, you can do it by setting your custom callback. Callback is a function which would fire every time a new partition is created. Check out [this article](https://zilder.github.io/blog/2017/03/01/user-defined-partition-names-in-pg_pathman/) for more information and examples.
+
+
+### Should I use the `master` branch?
+
+That depends on the result you want to achieve. If you'd like to have a stable release, please visit our [releases page](https://github.com/postgrespro/pg_pathman/releases) and pick the latest one. If you've just encountered a bug, you could try a fresh install of `master` branch and tell us if the problem is fixed already (and we should be rolling out a new release) or we should try harder.
