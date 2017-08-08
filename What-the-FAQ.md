@@ -20,6 +20,13 @@ select * from pathman_partition_list;
 ```
 
 
+### How do I get pg_pathman's version?
+
+```plpgsql
+select get_pathman_lib_version()
+```
+
+
 ### Does `COPY FROM/TO` work?
 
 Yes. We redirect input of `COPY FROM` to corresponding partitions. `COPY TO` returns all rows.
