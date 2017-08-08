@@ -1,4 +1,4 @@
-### I've encountered a bug, what do I do?
+### I've encountered a bug, what should I do?
 
 Create an [issue](https://github.com/postgrespro/pg_pathman/issues) and describe your problem. Here's what we expect to see:
 
