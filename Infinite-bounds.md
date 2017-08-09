@@ -150,7 +150,7 @@ select * from pathman_partition_list where parent = 'test_2'::regclass;
 (3 rows)
 ```
 
-All semi-finite partitions are 1st class citizens, which means that operations like merge, split, drop will work as expected:
+All semi-infinite partitions are 1st class citizens, which means that operations like merge, split, drop will work as expected:
 
 ```plpgsql
 select merge_range_partitions('test_2_1', 'test_2_2');
