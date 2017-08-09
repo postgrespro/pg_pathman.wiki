@@ -17,7 +17,7 @@ This GUC is used heavily for debug purposes. Whenever we want to compare pg_path
 
 ### `pg_pathman.enable_runtimeappend`
 
-This GUC is your best friend when runtime partition pruning becomes doesn't work as expected. Simply execute
+This GUC is your best friend when runtime partition pruning doesn't work as expected. Simply execute
 
 ```bash
 psql -c "alter system set pg_pathman.enable_runtimeappend = off"
