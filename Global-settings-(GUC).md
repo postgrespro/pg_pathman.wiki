@@ -1,13 +1,18 @@
 There are several global settings (GUC variables) that can affect pg_pathman's behavior:
 
- - `pg_pathman.enable` --- disable (or enable) `pg_pathman` **completely**
- - `pg_pathman.enable_runtimeappend` --- toggle `RuntimeAppend` custom node on\off
- - `pg_pathman.enable_runtimemergeappend` --- toggle `RuntimeMergeAppend` custom node on\off
- - `pg_pathman.enable_partitionfilter` --- toggle `PartitionFilter` custom node on\off
- - `pg_pathman.enable_auto_partition` --- toggle automatic partition creation on\off (per session)
- - `pg_pathman.enable_bounds_cache` --- toggle bounds cache on\off (faster updates of partitioning scheme)
- - `pg_pathman.insert_into_fdw` --- allow INSERTs into various FDWs `(disabled | postgres | any_fdw)`
- - `pg_pathman.override_copy` --- toggle COPY statement hooking on\off
+| Option                                 | Value    | Description                                     |
+| -------------------------------------- | -------- | ----------------------------------------------- |
+| `pg_pathman.enable`                    | on / off | disable (or enable) `pg_pathman` **completely** |
+| `pg_pathman.enable_runtimeappend`      | on / off | toggle `RuntimeAppend` custom node              |
+| `pg_pathman.enable_runtimemergeappend` | on / off | toggle `RuntimeMergeAppend` custom node         |
+| `pg_pathman.enable_partitionfilter`    | on / off | toggle `PartitionFilter` custom node [1]        |
+| `pg_pathman.enable_auto_partition`     | on / off | toggle automatic partition creation             |                          
+| `pg_pathman.enable_bounds_cache`       | on / off | toggle bounds cache [2]                         |
+| `pg_pathman.insert_into_fdw`           | **enum** | allow INSERTs into various FDWs (`disabled` / `postgres` / `any_fdw`) |
+| `pg_pathman.override_copy`             | on / off | toggle COPY statement hooking (useful for pg_dump) |
+
+[1] Disables tuple routing (which means that all INSERTed tuples will end up in parent table).  
+[2] Speeds up pg_pathman's cache updates after `append_range_partition()` etc.
 
 The most useful ones are:
 
