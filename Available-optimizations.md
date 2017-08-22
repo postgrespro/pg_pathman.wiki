@@ -9,6 +9,36 @@ Our per-relation cache stores an ordered array of structs containing:
 
 This allows us to perform a binary search (tables partitioned by RANGE), and use hash value modulo _amount of partitions_ as an index of the corresponding partition (tables partitioned by HASH). Furthermore, we strive to remove redundant WHERE clauses (for instance, we don't have to recheck `key < 20` for rows of partition covering `[0, 10)`).
 
+## Custom Nodes
+
+`pg_pathman` provides a couple of [custom plan nodes](https://wiki.postgresql.org/wiki/CustomScanAPI) which aim to reduce execution time, namely:
+
+- `RuntimeAppend` (overrides `Append` plan node)
+- `RuntimeMergeAppend` (overrides `MergeAppend` plan node)
+- `PartitionFilter` (drop-in replacement for INSERT triggers)
+
+`PartitionFilter` acts as a *proxy node* for INSERT's child scan, which means it can redirect output tuples to the corresponding partition:
+
+```plpgsql
+EXPLAIN (COSTS OFF)
+INSERT INTO partitioned_table
+SELECT generate_series(1, 10), random();
+               QUERY PLAN
+-----------------------------------------
+ Insert on partitioned_table
+   ->  Custom Scan (PartitionFilter)
+         ->  Subquery Scan on "*SELECT*"
+               ->  Result
+(4 rows)
+```
+
+`RuntimeAppend` and `RuntimeMergeAppend` have much in common: they come in handy in a case when WHERE condition takes form of:
+```
+VARIABLE OP PARAM
+```
+This kind of expressions can no longer be optimized at planning time since the parameter's value is not known until the execution stage takes place. The problem can be solved by embedding the *WHERE condition analysis routine* into the original `Append`'s code, thus making it pick only required scans out of a whole bunch of planned partition scans. This effectively boils down to creation of a custom node capable of performing such a check.
+
+
 ## Examples
 
 Here's a few examples of queries with improved plans:
