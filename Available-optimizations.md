@@ -170,7 +170,7 @@ explain (analyze, costs off) delete from abc where id = 1;
 
 ## Caveats
 
-It's hard to support different releases of PostgreSQL (9.5, 9.6, 10 etc), but we try to do our best. However, there might be some problems with planning that are inherent to the specific release of PostgreSQL, since we use different version-specific pieces of code to make pg_pathman work. For example, we had to disable some optimizations for UPDATE & DELETE on PostgreSQL 9.5:
+It's hard to support different releases of PostgreSQL (9.5, 9.6, 10 etc), but we try to do our best. However, there might be some problems with planning that are inherent to the specific release of PostgreSQL, since we use different version-specific pieces of code to make pg_pathman work. For example, we [had to disable](https://github.com/postgrespro/pg_pathman/issues/110) some optimizations for UPDATE & DELETE on PostgreSQL 9.5:
 
 ```plpgsql
 /* PostgreSQL 9.5 */
