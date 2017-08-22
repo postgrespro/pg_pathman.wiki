@@ -16,9 +16,9 @@ select * from pathman_cache_stats;
          context          |  size  | used  | entries
 --------------------------+--------+-------+---------
  maintenance              |      0 |     0 |       0
- partition dispatch cache |   9216 |  8496 |       2
- partition parents cache  | 122880 | 70912 |      10
- partition bounds cache   | 122880 | 71936 |      10
+ partition dispatch cache |   9216 |  8496 |       2 -- N partitioned tables
+ partition parents cache  | 122880 | 70912 |      10 -- cached pairs (child, parent)
+ partition bounds cache   | 122880 | 71936 |      10 -- cached bounds (L + R)
 (4 rows)
 ```
 
