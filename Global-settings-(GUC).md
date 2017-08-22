@@ -14,6 +14,8 @@ There are several global settings (GUC variables) that can affect pg_pathman's b
 [1] Disables tuple routing (which means that all INSERTed tuples will end up in parent table).  
 [2] Speeds up pg_pathman's cache updates after `append_range_partition()` etc.
 
+---
+
 The most useful ones are:
 
 ### `pg_pathman.enable`
