@@ -2,7 +2,7 @@
 
 Since the beginning, pg_pathman aims to improve performance of queries involving partitioned tables with significant amount of partitions (i.e. 1K+). Although PostgreSQL 10 features built-in support for partitioning, it still uses an exhaustive search in order to select suitable partitions, which gets slower and slower as the total amount increases.
 
-Our per-relation cache stores an ordered array of structs containing:
+Our per-relation cache (`partition dispatch cache`) stores an ordered array of structs containing:
 
 - Partition's [**Oid**](https://www.postgresql.org/docs/current/static/datatype-oid.html) (a unique identifier of this partition);
 - **Left & right bounds** (RANGE partitioning) OR **hash value** (HASH partitioning);
