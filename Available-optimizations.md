@@ -12,7 +12,7 @@ This allows us to perform a binary search (tables partitioned by RANGE), and use
 You can examine cache stats using the following query:
 
 ```plpgsql
-table pathman_cache_stats;
+select * from pathman_cache_stats;
          context          |  size  | used  | entries
 --------------------------+--------+-------+---------
  maintenance              |      0 |     0 |       0
