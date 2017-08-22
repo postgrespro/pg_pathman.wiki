@@ -9,6 +9,19 @@ Our per-relation cache stores an ordered array of structs containing:
 
 This allows us to perform a binary search (tables partitioned by RANGE), and use hash value modulo _amount of partitions_ as an index of the corresponding partition (tables partitioned by HASH). Furthermore, we strive to remove redundant WHERE clauses (for instance, we don't have to recheck `key < 20` for rows of partition covering `[0, 10)`).
 
+You can examine cache stats using the following query:
+
+```plpgsql
+table pathman_cache_stats;
+         context          |  size  | used  | entries
+--------------------------+--------+-------+---------
+ maintenance              |      0 |     0 |       0
+ partition dispatch cache |   9216 |  8496 |       2
+ partition parents cache  | 122880 | 70912 |      10
+ partition bounds cache   | 122880 | 71936 |      10
+(4 rows)
+```
+
 ## Custom Nodes
 
 `pg_pathman` provides a couple of [custom plan nodes](https://wiki.postgresql.org/wiki/CustomScanAPI) which aim to reduce execution time, namely:
