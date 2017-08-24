@@ -26,7 +26,7 @@ select create_range_partitions('test_3', 'val', 1, 1000, 10);
 As we can see, table `test_1` has no partitions yet:
 
 ```plpgsql
-table pathman_partition_list ;
+table pathman_partition_list;
  parent | partition | parttype | expr | range_min | range_max
 --------+-----------+----------+------+-----------+-----------
  test_2 | test_2_1  |        2 | val  | 1         | 100
@@ -43,7 +43,7 @@ table pathman_partition_list ;
 (11 rows)
 ```
 
-Let's prepend a semi-infinite partition `test_1_minus_inf`:
+Let's create a semi-infinite partition `test_1_minus_inf`:
 
 ```plpgsql
 select add_range_partition('test_1', NULL, 1, 'test_1_minus_inf');
