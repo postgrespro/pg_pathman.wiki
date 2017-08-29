@@ -1,4 +1,4 @@
-If you haven't created partitions yet, then create index on parent before calling `create_range_partitions()` or `create_hash_partitions()`. The index will be automatically propagated for each partition as new partitions created.
+If you haven't created partitions yet, just create an index on the parent table before calling `create_range_partitions()` or `create_hash_partitions()`. The index will be automatically propagated for each partition as new partitions created.
 
 If you want to create an index on existing partitions, use the following snippet (don't forget to change table and key attribute names to actual names):
 
