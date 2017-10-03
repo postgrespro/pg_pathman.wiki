@@ -1,5 +1,30 @@
 This a non-exhaustive list of known limitations of pg_pathman:
 
+### `INSERT ... ON CONFLICT` is not supported
+
+```plpgsql
+create table test(id int not null, val float8);
+create unique index on test (id);
+select create_range_partitions('test', 'id', 1, 10, 3);
+
+insert into test values (0, 0) on conflict (id) do update set val=1;
+ERROR:  ON CONFLICT clause is not supported with partitioned tables
+```
+
+### Foreign keys pointing to partitioned tables are not supported
+
+```plpgsql
+create table test(id int not null);
+create unique index on test (id);
+select create_range_partitions('test', 'id', 1, 10, 3);
+insert into test values (1);
+
+create table simple(id int references test(id));
+insert into simple values (1);
+ERROR:  insert or update on table "simple" violates foreign key constraint "simple_id_fkey"
+DETAIL:  Key (id)=(1) is not present in table "test".
+```
+
 ### UPDATE and DELETE queries on a partitioned table joined with another partitioned table
 
 We've noticed that certain queries cannot be planned by pg_pathman:
