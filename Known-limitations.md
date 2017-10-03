@@ -42,6 +42,10 @@ ERROR:  insert or update on table "simple" violates foreign key constraint "simp
 DETAIL:  Key (id)=(1) is not present in table "test".
 ```
 
+### DIY logical replication is not supported (?)
+
+This includes Londiste, pg_logical etc. Instead, take a look at [pg_shardman](https://github.com/postgrespro/pg_shardman).
+
 ### UPDATE and DELETE queries on a partitioned table joined with another partitioned table
 
 We've noticed that certain queries cannot be planned by pg_pathman:
