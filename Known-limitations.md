@@ -11,6 +11,23 @@ insert into test values (0, 0) on conflict (id) do update set val=1;
 ERROR:  ON CONFLICT clause is not supported with partitioned tables
 ```
 
+### Primary keys are not supported
+
+```plpgsql
+create table test(id int primary key, date timestamp not null);
+select create_range_partitions('test', 'date', now(), '1 day'::interval, 4);
+
+insert into test values(1, now());
+insert into test values(1, now() + '1 day');
+
+table test;
+ id |            date
+----+----------------------------
+  1 | 2017-10-03 16:33:24.953012
+  1 | 2017-10-04 16:33:31.476003
+(2 rows)
+```
+
 ### Foreign keys pointing to partitioned tables are not supported
 
 ```plpgsql
