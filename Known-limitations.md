@@ -11,7 +11,7 @@ insert into test values (0, 0) on conflict (id) do update set val=1;
 ERROR:  ON CONFLICT clause is not supported with partitioned tables
 ```
 
-### Primary keys are not supported
+### Global primary keys are not supported
 
 ```plpgsql
 create table test(id int primary key, date timestamp not null);
