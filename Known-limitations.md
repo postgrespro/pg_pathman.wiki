@@ -1,5 +1,9 @@
 This a non-exhaustive list of known limitations of pg_pathman:
 
+### Sub-partitions are not supported
+
+Currently you can't create multilevel partitioning scheme.
+
 ### `INSERT ... ON CONFLICT` is not supported
 
 ```plpgsql
