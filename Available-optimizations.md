@@ -216,7 +216,8 @@ update simple set id = 2 where id in (select * from abc
 /* PostgreSQL 9.5 */
 explain (costs off)
 delete from rowmarks.second
-where rowmarks.second.id IN (select id from rowmarks.first where id = 1 OR id = 2);
+where rowmarks.second.id IN (select id from rowmarks.first
+                             where id = 1 OR id = 2);
                         QUERY PLAN                        
 ----------------------------------------------------------
  Delete on second
@@ -241,7 +242,8 @@ where rowmarks.second.id IN (select id from rowmarks.first where id = 1 OR id = 
 /* PostgreSQL 9.6+ */
 explain (costs off)
 delete from rowmarks.second
-where rowmarks.second.id IN (select id from rowmarks.first where id = 1 OR id = 2);
+where rowmarks.second.id IN (select id from rowmarks.first
+                             where id = 1 OR id = 2);
                   QUERY PLAN                   
 -----------------------------------------------
  Delete on second
