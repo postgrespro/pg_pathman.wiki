@@ -213,5 +213,46 @@ update simple set id = 2 where id in (select * from abc
                        Filter: ((id < 20) AND (id = simple.id))
 (10 rows)
 
-/*
+/* PostgreSQL 9.5 */
+explain (costs off)
+delete from rowmarks.second
+where rowmarks.second.id IN (select id from rowmarks.first where id = 1 OR id = 2);
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Delete on second
+   ->  Nested Loop Semi Join
+         Join Filter: (second.id = first.id)
+         ->  Seq Scan on second
+         ->  Materialize
+               ->  Append
+                     ->  Seq Scan on first
+                           Filter: ((id = 1) OR (id = 2))
+                     ->  Seq Scan on first_0
+                           Filter: ((id = 1) OR (id = 2))
+                     ->  Seq Scan on first_1
+                           Filter: ((id = 1) OR (id = 2))
+                     ->  Seq Scan on first_2
+                           Filter: ((id = 1) OR (id = 2))
+                     ->  Seq Scan on first_3
+                           Filter: ((id = 1) OR (id = 2))
+                     ->  Seq Scan on first_4
+                           Filter: ((id = 1) OR (id = 2))
+
+/* PostgreSQL 9.6+ */
+explain (costs off)
+delete from rowmarks.second
+where rowmarks.second.id IN (select id from rowmarks.first where id = 1 OR id = 2);
+                  QUERY PLAN                   
+-----------------------------------------------
+ Delete on second
+   ->  Nested Loop Semi Join
+         Join Filter: (second.id = first_0.id)
+         ->  Seq Scan on second
+         ->  Materialize
+               ->  Append
+                     ->  Seq Scan on first_0
+                           Filter: (id = 1)
+                     ->  Seq Scan on first_1
+                           Filter: (id = 2)
+(10 rows)
 ```
