@@ -170,7 +170,10 @@ explain (analyze, costs off) delete from abc where id = 1;
 
 ## Caveats
 
-It's hard to support different releases of PostgreSQL (9.5, 9.6, 10 etc), but we try to do our best. However, there might be some problems with planning that are inherent to the specific release of PostgreSQL, since we use different version-specific pieces of code to make pg_pathman work. For example, we [had to disable](https://github.com/postgrespro/pg_pathman/issues/110) some optimizations for UPDATE & DELETE on PostgreSQL 9.5:
+It's hard to support different releases of PostgreSQL (9.5, 9.6, 10 etc), but we try to do our best. However, there might be some problems with planning that are inherent to the specific release of PostgreSQL, since we use different version-specific pieces of code to make pg_pathman work. For example, we [had to disable](https://github.com/postgrespro/pg_pathman/issues/110) some optimizations on PostgreSQL 9.5 in:
+
+* `SELECT ... FROM partitioned_table` sub-queries under UPDATE & DELETE statements;
+* `SELECT ... FROM partitioned_table FOR SHARE/UPDATE/etc`.
 
 ```plpgsql
 /* PostgreSQL 9.5 */
@@ -209,4 +212,6 @@ update simple set id = 2 where id in (select * from abc
                  ->  Seq Scan on abc_2 abc
                        Filter: ((id < 20) AND (id = simple.id))
 (10 rows)
+
+/*
 ```
