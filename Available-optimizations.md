@@ -176,7 +176,11 @@ It's hard to support different releases of PostgreSQL (9.5, 9.6, 10 etc), but we
 * `SELECT ... FROM partitioned_table FOR SHARE/UPDATE/etc`.
 
 ```plpgsql
-/* PostgreSQL 9.5 */
+/*
+ * SELECT sub-query under UPDATE
+ */
+
+/* PostgreSQL 9.5, chose all partitions and parent */
 explain (costs off)
 update simple set id = 2 where id in (select * from abc
                                       where id = simple.id and id < 20);
@@ -195,7 +199,7 @@ update simple set id = 2 where id in (select * from abc
                        Filter: ((id < 20) AND (id = simple.id))
 (11 rows)
 
-/* PostgreSQL 9.6+ */
+/* PostgreSQL 9.6+, chose only relevant partitions */
 explain (costs off)
 update simple set id = 2 where id in (select * from abc
                                       where id = simple.id and id < 20);
@@ -213,48 +217,36 @@ update simple set id = 2 where id in (select * from abc
                        Filter: ((id < 20) AND (id = simple.id))
 (10 rows)
 
-/* PostgreSQL 9.5 */
-explain (costs off)
-delete from rowmarks.second
-where rowmarks.second.id IN (select id from rowmarks.first
-                             where id = 1 OR id = 2);
-                        QUERY PLAN                        
-----------------------------------------------------------
- Delete on second
-   ->  Nested Loop Semi Join
-         Join Filter: (second.id = first.id)
-         ->  Seq Scan on second
-         ->  Materialize
-               ->  Append
-                     ->  Seq Scan on first
-                           Filter: ((id = 1) OR (id = 2))
-                     ->  Seq Scan on first_0
-                           Filter: ((id = 1) OR (id = 2))
-                     ->  Seq Scan on first_1
-                           Filter: ((id = 1) OR (id = 2))
-                     ->  Seq Scan on first_2
-                           Filter: ((id = 1) OR (id = 2))
-                     ->  Seq Scan on first_3
-                           Filter: ((id = 1) OR (id = 2))
-                     ->  Seq Scan on first_4
-                           Filter: ((id = 1) OR (id = 2))
+/*
+ * SELECT ... FOR UPDATE
+ */
 
-/* PostgreSQL 9.6+ */
-explain (costs off)
-delete from rowmarks.second
-where rowmarks.second.id IN (select id from rowmarks.first
-                             where id = 1 OR id = 2);
-                  QUERY PLAN                   
------------------------------------------------
- Delete on second
-   ->  Nested Loop Semi Join
-         Join Filter: (second.id = first_0.id)
-         ->  Seq Scan on second
-         ->  Materialize
-               ->  Append
-                     ->  Seq Scan on first_0
-                           Filter: (id = 1)
-                     ->  Seq Scan on first_1
-                           Filter: (id = 2)
-(10 rows)
+/* PostgreSQL 9.5, couldn't exclude parent */
+EXPLAIN (COSTS OFF)
+SELECT * FROM rowmarks.first ORDER BY id FOR UPDATE;
+              QUERY PLAN               
+---------------------------------------
+ LockRows
+   ->  Sort
+         Sort Key: first.id
+         ->  Append
+               ->  Seq Scan on first
+               ->  Seq Scan on first_0
+               ->  Seq Scan on first_1
+               ->  Seq Scan on first_2
+(8 rows)
+
+/* PostgreSQL 9.6+, better planning time (hidden) */
+EXPLAIN (COSTS OFF)
+SELECT * FROM rowmarks.first ORDER BY id FOR UPDATE;
+              QUERY PLAN               
+---------------------------------------
+ LockRows
+   ->  Sort
+         Sort Key: first_0.id
+         ->  Append
+               ->  Seq Scan on first_0
+               ->  Seq Scan on first_1
+               ->  Seq Scan on first_2
+(7 rows)
 ```
