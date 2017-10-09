@@ -52,6 +52,10 @@ This includes Londiste, pg_logical etc. Instead, take a look at [pg_shardman](ht
 
 ### Some optimizations may not be available on PostgreSQL 9.5
 
+Due to significant API changes, these optimizations are not available on 9.5:
+ * Faster partition pruning in `SELECT ...` subqueries under UPDATE and DELETE statements;
+ * Faster partition pruning in `SELECT ... FOR SHARE/UPDATE/etc`.
+
 See [this page](https://github.com/postgrespro/pg_pathman/wiki/Available-optimizations#caveats) for more information.
 
 ### UPDATE and DELETE queries on a partitioned table joined with another partitioned table
