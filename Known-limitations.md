@@ -50,6 +50,10 @@ DETAIL:  Key (id)=(1) is not present in table "test".
 
 This includes Londiste, pg_logical etc. Instead, take a look at [pg_shardman](https://github.com/postgrespro/pg_shardman).
 
+### Some optimizations may not be available on PostgreSQL 9.5
+
+See [this page](https://github.com/postgrespro/pg_pathman/wiki/Available-optimizations#caveats) for more information.
+
 ### UPDATE and DELETE queries on a partitioned table joined with another partitioned table
 
 We've noticed that certain queries cannot be planned by pg_pathman:
