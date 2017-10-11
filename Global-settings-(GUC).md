@@ -39,5 +39,5 @@ If you've run [run into troubles with `pg_dump`](https://github.com/postgrespro/
 
 ```bash
 psql -c "alter system set pg_pathman.override_copy = off"
-pg_ctl reload
+pg_ctl reload # or select pg_reload_conf();
 ```
