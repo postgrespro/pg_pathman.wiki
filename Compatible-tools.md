@@ -13,6 +13,43 @@ pg_restore -d db_copy db_dump.bin
 ```
 
 
+* ## [online_analyze](https://postgrespro.com/docs/postgrespro/current/online-analyze)
+
+Add a few lines to `postgresql.conf`
+
+```bash
+shared_preload_libraries = 'online_analyze, pg_pathman'
+
+# adjust these settings
+online_analyze.enable = on
+online_analyze.verbose = on
+```
+
+Now, let's take a look at some INSERT statements:
+
+```plpgsql
+create table pt (id int not null);
+select create_hash_partitions('pt', 'id', 4);
+
+insert into pt values (1);
+INFO:  analyzing "public.pt"
+INFO:  "pt": scanned 0 of 0 pages, containing 0 live rows and 0 dead rows; 0 rows in sample, 0 estimated total rows
+INFO:  analyzing "public.pt" inheritance tree
+INFO:  "pt_2": scanned 1 of 1 pages, containing 1 live rows and 0 dead rows; 1 rows in sample, 1 estimated total rows
+INFO:  analyze "pt" took 0.00 seconds
+INSERT 0 1
+
+insert into pt select generate_series(1, 3);
+INFO:  analyzing "public.pt"
+INFO:  "pt": scanned 0 of 0 pages, containing 0 live rows and 0 dead rows; 0 rows in sample, 0 estimated total rows
+INFO:  analyzing "public.pt" inheritance tree
+INFO:  "pt_2": scanned 1 of 1 pages, containing 3 live rows and 0 dead rows; 3 rows in sample, 3 estimated total rows
+INFO:  "pt_3": scanned 1 of 1 pages, containing 1 live rows and 0 dead rows; 1 rows in sample, 1 estimated total rows
+INFO:  analyze "pt" took 0.00 seconds
+INSERT 0 3
+```
+
+
 * ## [pg_basebackup](https://www.postgresql.org/docs/current/static/app-pgbasebackup.html)
 
 ```bash
