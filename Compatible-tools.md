@@ -31,6 +31,10 @@ shared_preload_libraries = 'online_analyze, pg_pathman'
 # adjust these settings
 online_analyze.enable = on
 online_analyze.verbose = on
+# online_analyze.threshold = 50
+# online_analyze.min_interval = 1
+# online_analyze.scale_factor = 0.1
+# online_analyze.table_type = 'temporary'
 ```
 
 Now, let's take a look at some INSERT statements:
