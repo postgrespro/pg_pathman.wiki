@@ -13,6 +13,14 @@ pg_restore -d db_copy db_dump.bin
 ```
 
 
+* ## [pg_basebackup](https://www.postgresql.org/docs/current/static/app-pgbasebackup.html)
+
+```bash
+# backup whole cluster in tar format
+pg_basebackup -D db_backup -Ft -z -P
+```
+
+
 * ## [online_analyze](https://postgrespro.com/docs/postgrespro/current/online-analyze)
 
 Add a few lines to `postgresql.conf`
@@ -47,14 +55,6 @@ INFO:  "pt_2": scanned 1 of 1 pages, containing 3 live rows and 0 dead rows; 3 r
 INFO:  "pt_3": scanned 1 of 1 pages, containing 1 live rows and 0 dead rows; 1 rows in sample, 1 estimated total rows
 INFO:  analyze "pt" took 0.00 seconds
 INSERT 0 3
-```
-
-
-* ## [pg_basebackup](https://www.postgresql.org/docs/current/static/app-pgbasebackup.html)
-
-```bash
-# backup whole cluster in tar format
-pg_basebackup -D db_backup -Ft -z -P
 ```
 
 
