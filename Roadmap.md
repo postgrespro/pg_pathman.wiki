@@ -1,3 +1,5 @@
+> NOTE: All progress has been frozen, [read more here](https://github.com/postgrespro/pg_pathman/issues/148).
+
 ## Roadmap
 
 ### Ordered by priority:
