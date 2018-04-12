@@ -50,3 +50,13 @@ Yes, you can do it by setting your custom callback. Callback is a function which
 ### Should I use the `master` branch?
 
 That depends on the result you want to achieve. If you'd like to have a stable release, please visit our [releases page](https://github.com/postgrespro/pg_pathman/releases) and pick the latest one. If you've just encountered a bug, you could try a fresh install of `master` branch and tell us if the problem is fixed already (and we should be rolling out a new release) or we should try harder.
+
+
+### Is multilevel (cascade) partitioning supported?
+
+Unfortunately, no.
+
+
+### Are you going to provide a migration utility?
+
+Yes, there's a raw prototype [here](https://github.com/funbringer/pg_particulous), but it's not ready yet.
