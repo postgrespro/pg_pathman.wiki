@@ -23,11 +23,7 @@ select * from pathman_partition_list;
 ### How do I get pg_pathman's version?
 
 ```plpgsql
-/* pg_pathman <= 1.4 */
 select get_pathman_lib_version();
-
-/* pg_pathman >= 1.5 */
-select pathman_version();
 ```
 
 
