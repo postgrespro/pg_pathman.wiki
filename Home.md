@@ -4,7 +4,7 @@ This wiki contains user documentation, HOW-TOs, and various use-cases related to
 
 ## Documentation
 
-Currently, the freshest documentation can be found [here (pg_pathman's git repo)](https://github.com/postgrespro/pg_pathman/blob/master/README.md) and [there (Postgres Pro Enterprise)](https://postgrespro.com/docs/postgresproee/current/pg-pathman).
+Currently, the freshest documentation can be found [here (pg_pathman's git repo)](https://github.com/postgrespro/pg_pathman/blob/master/README.md) and [there (Postgres Pro Enterprise)](https://postgrespro.com/docs/enterprise/current/pg-pathman).
 
 ## Contribution
 
